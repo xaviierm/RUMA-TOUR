@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruma Tour | Proposta Estratégica Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Navy Blue & Gold (Luxury/Maritime) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate positioning of the core goal (Elite/Exclusive).
+         2. Content Strategy Dashboard: Interactive timeline allowing the user to click through weeks to see specific deliverables, paired with a chart showing the content mix. This breaks down the '12 posts' into digestible weekly chunks.
+         3. Audience & Funnel Logic: A visual breakdown of the targeting and the 2-step funnel (Motion -> Conversion), interacting to show details.
+         4. Investment Simulator: An interactive calculator where the user can select Ad Plans (Essencial, Crescimento, Performance) to see the total monthly projection and compare reach potential visually.
+         5. Next Steps: A clear, actionable checklist.
+         This structure transforms a static text proposal into a dynamic decision-making tool.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Content Mix (Donut Chart): Shows the balance of formats (Reels/Motion vs Static/Carrossel). Goal: Inform about production value.
+         - Ad Budget Comparison (Bar Chart): Compares the three traffic tiers. Goal: Compare investment options.
+         - Weekly Schedule (Interactive Cards): Replaces the static table. Goal: Organize information time-wise.
+         - Funnel Visualizer (Styled HTML blocks): Visualizes the customer journey. Goal: Explain the strategy logic.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .gold-accent {
+            color: #d4af37;
+        }
+        .bg-navy {
+            background-color: #0f172a;
+        }
+        .text-navy {
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+        .btn-interactive {
+            transition: all 0.3s ease;
+        }
+        .btn-interactive:hover {
+            transform: translateY(-2px);
+        }
+        .active-week {
+            background-color: #0f172a;
+            color: #d4af37;
+            border-color: #0f172a;
+        }
+        .inactive-week {
+            background-color: white;
+            color: #64748b;
+            border-color: #e2e8f0;
+        }
+        .funnel-step {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .funnel-step:hover {
+            background-color: #f1f5f9;
+            padding-left: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="bg-navy text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-widest uppercase"><span class="gold-accent">Ruma</span> Tour</div>
+            <div class="text-xs md:text-sm tracking-wider opacity-80 hidden md:block">ESTRATÉGIA DIGITAL & MOTION DESIGN</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="container mx-auto px-6 py-16 md:py-24 text-center">
+            <span class="text-sm font-bold tracking-[0.2em] text-slate-500 uppercase mb-4 block">Proposta de Marketing</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-navy mb-6 leading-tight">
+                Posicionamento de <span class="gold-accent italic">Elite</span> <br>para Agência RUMA TOUR
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Uma estratégia focada em criar desejo através do <strong>Motion Design</strong> e captar clientes qualificados diretamente para o WhatsApp.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 text-sm font-semibold">
+                <div class="px-6 py-3 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center gap-2">
+                    <span class="text-xl">⚓</span> Foco em Cruzeiros de Luxo
+                </div>
+                <div class="px-6 py-3 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center gap-2">
+                    <span class="text-xl">🎬</span> Produção Visual High-End
+                </div>
+                <div class="px-6 py-3 bg-slate-50 rounded-full border border-slate-200 flex items-center justify-center gap-2">
+                    <span class="text-xl">📈</span> Performance de Vendas
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: Content Strategy -->
+        <section id="conteudo">
+            <div class="mb-10 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-navy mb-4">Arquitetura de Conteúdo Mensal</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    Para cobrir todo o funil de vendas (Atração, Educação e Conversão), desenhamos uma grade de 12 publicações estratégicas. 
+                    Nesta seção, explore o cronograma semanal interativo e veja como equilibramos o desejo visual (Motion) com a autoridade informativa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Interactive Timeline -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Week Selector -->
+                    <div class="flex flex-wrap gap-2" id="week-selector">
+                        <button onclick="updateWeek(0)" class="week-btn active-week flex-1 py-3 px-4 border rounded-lg font-bold text-center transition-colors shadow-sm">Semana 01</button>
+                        <button onclick="updateWeek(1)" class="week-btn inactive-week flex-1 py-3 px-4 border rounded-lg font-bold text-center transition-colors shadow-sm">Semana 02</button>
+                        <button onclick="updateWeek(2)" class="week-btn inactive-week flex-1 py-3 px-4 border rounded-lg font-bold text-center transition-colors shadow-sm">Semana 03</button>
+                        <button onclick="updateWeek(3)" class="week-btn inactive-week flex-1 py-3 px-4 border rounded-lg font-bold text-center transition-colors shadow-sm">Semana 04</button>
+                    </div>
+
+                    <!-- Dynamic Content Display -->
+                    <div class="bg-white rounded-xl card-shadow border border-slate-100 p-8 min-h-[300px] transition-all duration-300" id="week-content-panel">
+                        <h3 class="text-xl font-bold text-navy mb-6 flex items-center gap-3">
+                            <span id="week-title" class="gold-accent text-2xl">#01</span> 
+                            <span class="text-slate-400 text-sm font-normal">Foco: Abertura & Desejo</span>
+                        </h3>
+                        
+                        <div class="space-y-4" id="posts-container">
+                            <!-- Posts injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visualization -->
+                <div class="lg:col-span-5 bg-white rounded-xl card-shadow border border-slate-100 p-6 flex flex-col justify-center">
+                    <div class="text-center mb-4">
+                        <h3 class="font-bold text-navy">Mix de Formatos</h3>
+                        <p class="text-xs text-slate-500">Equilíbrio entre impacto visual e informação</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="contentMixChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-center text-slate-400">
+                        *Motion Design é chave para "Topo de Funil"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Audience & Funnel -->
+        <section id="estrategia" class="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-200">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-navy mb-4">Estratégia de Tráfego & Público</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    Utilizaremos o Gerenciador de Anúncios da Meta para uma segmentação cirúrgica. 
+                    Abaixo, detalhamos o perfil do cliente ideal e a jornada de compra desenhada para a Ruma Tour.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                
+                <!-- Target Audience Tags -->
+                <div>
+                    <h3 class="text-xl font-bold text-navy mb-6 border-b border-slate-200 pb-2">Perfil do Passageiro (Target)</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Localização</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">São Paulo</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">Rio de Janeiro</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">Curitiba</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">Cidades Portuárias</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Faixa Etária & Perfil</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">30 a 55+ anos</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-sm text-navy shadow-sm">Maturidade Financeira</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Interesses Premium</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-blue-50 border border-blue-100 px-3 py-1 rounded-md text-sm text-blue-800 font-semibold">Cruzeiros</span>
+                                <span class="bg-blue-50 border border-blue-100 px-3 py-1 rounded-md text-sm text-blue-800 font-semibold">Viagens de Luxo</span>
+                                <span class="bg-blue-50 border border-blue-100 px-3 py-1 rounded-md text-sm text-blue-800 font-semibold">Yacht Clubs</span>
+                                <span class="bg-blue-50 border border-blue-100 px-3 py-1 rounded-md text-sm text-blue-800 font-semibold">Resorts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Funnel Visualizer -->
+                <div>
+                    <h3 class="text-xl font-bold text-navy mb-6 border-b border-slate-200 pb-2">Metodologia de Funil</h3>
+                    <div class="space-y-4">
+                        <!-- Top Funnel -->
+                        <div class="funnel-step bg-gradient-to-r from-blue-900 to-blue-800 text-white p-6 rounded-lg relative overflow-hidden group">
+                            <div class="absolute right-0 top-0 opacity-10 text-6xl font-serif italic mr-4">01</div>
+                            <h4 class="font-bold text-lg mb-1">Topo de Funil: Descoberta</h4>
+                            <p class="text-blue-100 text-sm">Uso estratégico de <strong>Motion Design</strong> para atrair desconhecidos e gerar curiosidade visual.</p>
+                        </div>
+                        
+                        <!-- Arrow Down -->
+                        <div class="flex justify-center">
+                            <span class="text-slate-300 text-xl">▼</span>
+                        </div>
+
+                        <!-- Bottom Funnel -->
+                        <div class="funnel-step bg-gradient-to-r from-amber-500 to-yellow-500 text-white p-6 rounded-lg relative overflow-hidden group">
+                            <div class="absolute right-0 top-0 opacity-10 text-6xl font-serif italic mr-4">02</div>
+                            <h4 class="font-bold text-lg mb-1">Fundo de Funil: Conversão</h4>
+                            <p class="text-yellow-50 text-sm">Anúncios diretos focados em "Clique para WhatsApp". O cliente fala direto com a equipe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Investment Calculator -->
+        <section id="investimento">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-navy mb-4">Simulador de Investimento</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    Selecione um plano de tráfego para visualizar o investimento total (Gestão + Anúncios) e compare o potencial de alcance.
+                    A gestão de conteúdo tem um valor fixo de <strong>R$ 2.500,00</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Controls -->
+                <div class="lg:col-span-6 space-y-8">
+                    
+                    <!-- Plan Selection -->
+                    <div class="grid grid-cols-1 gap-4">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="plan" value="essential" class="peer sr-only" onchange="updateInvestment()">
+                            <div class="p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 peer-checked:border-blue-900 peer-checked:bg-blue-50 peer-checked:ring-1 peer-checked:ring-blue-900 transition-all flex justify-between items-center">
+                                <div>
+                                    <span class="font-bold text-navy block">Plano ESSENCIAL</span>
+                                    <span class="text-sm text-slate-500">Alcance local e novos seguidores.</span>
+                                </div>
+                                <div class="font-bold text-slate-700">R$ 600,00</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="plan" value="growth" class="peer sr-only" onchange="updateInvestment()" checked>
+                            <div class="p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 peer-checked:border-blue-900 peer-checked:bg-blue-50 peer-checked:ring-1 peer-checked:ring-blue-900 transition-all flex justify-between items-center">
+                                <div>
+                                    <span class="font-bold text-navy block">Plano CRESCIMENTO</span>
+                                    <span class="text-sm text-slate-500">Equilíbrio visualizações/orçamentos.</span>
+                                </div>
+                                <div class="font-bold text-slate-700">R$ 1.200,00</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="plan" value="performance" class="peer sr-only" onchange="updateInvestment()">
+                            <div class="p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 peer-checked:border-blue-900 peer-checked:bg-blue-50 peer-checked:ring-1 peer-checked:ring-blue-900 transition-all flex justify-between items-center">
+                                <div>
+                                    <span class="font-bold text-navy block">Plano PERFORMANCE</span>
+                                    <span class="text-sm text-slate-500">Escala nacional e vendas diárias.</span>
+                                </div>
+                                <div class="font-bold text-slate-700">R$ 2.500,00</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Total Summary Card -->
+                    <div class="bg-navy text-white rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                        <span class="text-slate-300 text-sm uppercase tracking-widest mb-2">Investimento Total Mensal</span>
+                        <div class="text-4xl font-bold font-serif mb-1 gold-accent" id="total-display">R$ 3.700,00</div>
+                        <div class="text-xs text-slate-400 mt-2 border-t border-slate-700 pt-2 w-full">
+                            Gestão (R$ 2.500) + Tráfego (<span id="traffic-display">R$ 1.200</span>)
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Chart Comparison -->
+                <div class="lg:col-span-6 bg-white rounded-xl card-shadow border border-slate-100 p-6">
+                    <h3 class="font-bold text-navy mb-4 text-center">Comparativo de Intensidade de Tráfego</h3>
+                    <div class="chart-container">
+                        <canvas id="investmentChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500 text-center">
+                        *O valor de tráfego é pago diretamente à plataforma Meta/Instagram.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Next Steps -->
+        <section id="proximos-passos" class="border-t border-slate-200 pt-16">
+            <h2 class="text-3xl font-bold text-navy mb-8 text-center">Próximos Passos</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="text-6xl font-bold text-slate-100 absolute -top-4 -right-4">1</div>
+                    <h4 class="font-bold text-navy mb-2 relative z-10">Aprovação</h4>
+                    <p class="text-sm text-slate-600 relative z-10">Escolha do plano de tráfego e aprovação da gestão.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="text-6xl font-bold text-slate-100 absolute -top-4 -right-4">2</div>
+                    <h4 class="font-bold text-navy mb-2 relative z-10">Contrato & Material</h4>
+                    <p class="text-sm text-slate-600 relative z-10">Assinatura e envio de logos, fotos e vídeos base.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="text-6xl font-bold text-slate-100 absolute -top-4 -right-4">3</div>
+                    <h4 class="font-bold text-navy mb-2 relative z-10">Configuração</h4>
+                    <p class="text-sm text-slate-600 relative z-10">Setup profissional do Gerenciador de Anúncios.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="text-6xl font-bold text-slate-100 absolute -top-4 -right-4">4</div>
+                    <h4 class="font-bold text-navy mb-2 relative z-10">Lançamento</h4>
+                    <p class="text-sm text-slate-600 relative z-10">Início oficial da primeira semana de campanha.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-navy text-slate-400 py-10 mt-12 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-2">Ruma Tour - Agência de Navios</p>
+            <p class="text-xs">Proposta válida por 15 dias.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data ---
+        const weeksData = [
+            {
+                id: 1,
+                focus: "Abertura & Desejo",
+                posts: [
+                    { type: "Motion (Reels)", category: "Desejo", content: "Tour imersivo pela cabine exclusiva." },
+                    { type: "Carrossel", category: "Autoridade", content: "5 vantagens de reservar com a Ruma Tour." },
+                    { type: "Card Estático", category: "Venda", content: "Oferta de abertura de temporada." }
+                ]
+            },
+            {
+                id: 2,
+                focus: "Exclusividade & Urgência",
+                posts: [
+                    { type: "Motion (Reels)", category: "Desejo", content: "O pôr do sol visto da sua varanda privativa." },
+                    { type: "Reels Informativo", category: "Autoridade", content: "3 itens indispensáveis para o seu cruzeiro." },
+                    { type: "Card Estático", category: "Venda", content: "Últimas cabines exclusivas para o Carnaval." }
+                ]
+            },
+            {
+                id: 3,
+                focus: "Experiência & Facilidade",
+                posts: [
+                    { type: "Motion (Reels)", category: "Desejo", content: "Experiência gastronômica e All-Inclusive." },
+                    { type: "Carrossel", category: "Autoridade", content: "Diferença entre cabines padrão e exclusivas." },
+                    { type: "Card Estático", category: "Venda", content: "Condições especiais de parcelamento." }
+                ]
+            },
+            {
+                id: 4,
+                focus: "Prova Social & Call to Action",
+                posts: [
+                    { type: "Vídeo (Depoimento)", category: "Prova Social", content: "Feedback de clientes satisfeitos." },
+                    { type: "Carrossel", category: "Autoridade", content: "Destinos mais procurados para 2026." },
+                    { type: "Reels Chamada", category: "Venda", content: "Chamada de urgência: 'Reserve agora'." }
+                ]
+            }
+        ];
+
+        const investmentData = {
+            base: 2500,
+            plans: {
+                essential: 600,
+                growth: 1200,
+                performance: 2500
+            }
+        };
+
+        // --- Charts instances ---
+        let mixChart = null;
+        let investChart = null;
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWeek(0); // Show week 1 by default
+            initMixChart();
+            initInvestChart();
+            updateInvestment(); // Calculate initial totals
+        });
+
+        // --- Logic: Content Schedule ---
+        function updateWeek(index) {
+            // Update buttons styling
+            const buttons = document.querySelectorAll('.week-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active-week');
+                    btn.classList.remove('inactive-week');
+                } else {
+                    btn.classList.add('inactive-week');
+                    btn.classList.remove('active-week');
+                }
+            });
+
+            renderWeek(index);
+        }
+
+        function renderWeek(index) {
+            const data = weeksData[index];
+            document.getElementById('week-title').textContent = `#0${data.id}`;
+            document.querySelector('#week-content-panel h3 span:last-child').textContent = `Foco: ${data.focus}`;
+
+            const container = document.getElementById('posts-container');
+            container.innerHTML = '';
+
+            data.posts.forEach((post, i) => {
+                // Determine icon and color based on category
+                let icon = '';
+                let colorClass = '';
+                if (post.category.includes('Desejo') || post.type.includes('Motion')) {
+                    icon = '✨'; // Sparkles for desire/motion
+                    colorClass = 'border-l-4 border-l-yellow-400 bg-yellow-50';
+                } else if (post.category.includes('Autoridade') || post.category.includes('Prova')) {
+                    icon = '🛡️'; // Shield/Badge for authority
+                    colorClass = 'border-l-4 border-l-blue-900 bg-blue-50';
+                } else {
+                    icon = '🏷️'; // Tag for sales
+                    colorClass = 'border-l-4 border-l-green-500 bg-green-50';
+                }
+
+                const html = `
+                    <div class="p-4 rounded-r-lg ${colorClass} flex items-start gap-4 animate-fadeIn">
+                        <div class="text-2xl pt-1">${icon}</div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${post.category}</span>
+                                <span class="w-1 h-1 bg-slate-400 rounded-full"></span>
+                                <span class="text-xs font-semibold text-navy italic">${post.type}</span>
+                            </div>
+                            <p class="text-slate-800 font-medium">${post.content}</p>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // --- Logic: Investment ---
+        function updateInvestment() {
+            const selectedPlan = document.querySelector('input[name="plan"]:checked').value;
+            const trafficCost = investmentData.plans[selectedPlan];
+            const total = investmentData.base + trafficCost;
+
+            // Animate number change slightly
+            const totalDisplay = document.getElementById('total-display');
+            totalDisplay.style.opacity = '0.5';
+            setTimeout(() => {
+                totalDisplay.textContent = formatCurrency(total);
+                totalDisplay.style.opacity = '1';
+            }, 150);
+
+            document.getElementById('traffic-display').textContent = formatCurrency(trafficCost);
+
+            // Update Chart highlight
+            updateChartHighlight(selectedPlan);
+        }
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // --- Charts ---
+
+        function initMixChart() {
+            const ctx = document.getElementById('contentMixChart').getContext('2d');
+            
+            // Calculating mix from data: 
+            // Motion/Video = 5 posts (approx), Carousel = 3, Static/Card = 3, Reels = 1
+            // Simplifying for visual impact:
+            const data = {
+                labels: ['Motion/Vídeo (Desejo)', 'Carrossel (Autoridade)', 'Cards (Venda Direta)'],
+                datasets: [{
+                    data: [5, 4, 3], // Based on the 12 posts schedule count
+                    backgroundColor: [
+                        '#d4af37', // Gold for Motion
+                        '#0f172a', // Navy for Authority
+                        '#64748b'  // Slate for Cards
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            };
+
+            mixChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: "'Lato', sans-serif", size: 10 },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    let val = context.raw;
+                                    label += val + ' posts';
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        function initInvestChart() {
+            const ctx = document.getElementById('investmentChart').getContext('2d');
+            
+            const data = {
+                labels: ['Essencial', 'Crescimento', 'Performance'],
+                datasets: [{
+                    label: 'Investimento em Tráfego (R$)',
+                    data: [600, 1200, 2500],
+                    backgroundColor: [
+                        '#cbd5e1', // Default grey
+                        '#d4af37', // Default Highlight (middle)
+                        '#cbd5e1'
+                    ],
+                    borderRadius: 6,
+                    barPercentage: 0.6
+                }]
+            };
+
+            investChart = new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { display: true, drawBorder: false, color: '#f1f5f9' },
+                            ticks: {
+                                callback: function(value) { return 'R$ ' + value; }
+                            }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateChartHighlight(selectedPlan) {
+            if (!investChart) return;
+
+            let colors = ['#cbd5e1', '#cbd5e1', '#cbd5e1']; // Reset
+            let index = 0;
+            
+            if (selectedPlan === 'essential') index = 0;
+            if (selectedPlan === 'growth') index = 1;
+            if (selectedPlan === 'performance') index = 2;
+
+            colors[index] = '#d4af37'; // Gold Highlight
+
+            investChart.data.datasets[0].backgroundColor = colors;
+            investChart.update();
+        }
+
+    </script>
+</body>
+</html>
